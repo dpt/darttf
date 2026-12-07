@@ -78,10 +78,11 @@ void main(List<String> args) {
   stdout.writeln('Wrote ${icons.length} icons to $fontPath and $dartPath');
 }
 
-/// `arrow-up_02.svg` -> `arrowUp02`.
+/// `arrow-up_02.svg` -> `arrowUp02`, `mediaPlay.svg` -> `mediaPlay`.
 String _iconName(String file) {
   final words = file
       .replaceAll(RegExp(r'\.svg$', caseSensitive: false), '')
+      .replaceAllMapped(RegExp('([a-z0-9])([A-Z])'), (m) => '${m[1]} ${m[2]}')
       .split(RegExp('[^A-Za-z0-9]+'))
       .where((w) => w.isNotEmpty)
       .map((w) => w.toLowerCase())

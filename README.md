@@ -45,8 +45,16 @@ dart run test/check.dart
 
 ## SVG requirements
 
-- Filled `<path>` elements only. Outline strokes and flatten shapes in the design tool first.
-- No `transform` attributes.
-- No arc (`A`) commands in paths. Other path commands are supported.
+A glyph has one colour, so each SVG must be a single-colour icon:
+
+- Paths and basic shapes (`rect`, `circle`, `ellipse`, `line`, `polyline`, `polygon`), filled or stroked. Strokes are expanded to outlines, with their caps, joins and miter limit.
+- Transforms, arcs and both fill rules are supported.
+- One colour, plus optionally white. White drawn over the colour cuts it away; white drawn before any colour is background and dropped. White elsewhere is refused.
+- Clip paths and masks are ignored, so they must not hide any of the icon. Figma adds ones that cover the whole frame.
+- No gradients, opacity below 1, dashes, filters, text or images.
+
+An SVG that breaks these rules fails with a `FormatException` naming the problem.
 
 The viewBox height is scaled to 1000 font units (850 ascent, 150 descent), as Fontello does, so icons from a Fontello font convert without visible change.
+
+To check conversions by eye, `dart run tool/sheet.dart out.svg a.svg b.svg ...` draws each SVG beside its glyph.
