@@ -1,4 +1,4 @@
-# svg_icon_font
+# darttf
 
 Builds an icon font (TTF) and a Flutter `IconData` class from SVGs. Pure Dart, no dependencies.
 
@@ -7,8 +7,8 @@ Builds an icon font (TTF) and a Flutter `IconData` class from SVGs. Pure Dart, n
 Add as a dev dependency, then:
 
 ```sh
-dart run svg_icon_font icons/icons.json              # rebuild font + class
-dart run svg_icon_font icons/icons.json new.svg ...  # import SVGs, then rebuild
+dart run darttf icons/icons.json              # rebuild font + class
+dart run darttf icons/icons.json new.svg ...  # import SVGs, then rebuild
 ```
 
 The manifest names the outputs and keeps each icon's codepoint stable. Paths are relative to the manifest's directory, and the SVGs live beside it:
@@ -25,6 +25,23 @@ The manifest names the outputs and keeps each icon's codepoint stable. Paths are
 ```
 
 Importing copies each SVG next to the manifest, names it in lowerCamelCase from the file name (`arrow-up_02.svg` becomes `arrowUp02`) and gives it the next free codepoint. Re-importing a file replaces its outline and keeps its codepoint.
+
+## Library
+
+Two libraries, usable without the command-line front end:
+
+- `package:darttf/ttf.dart`: TrueType writer. `buildTtf(family, {codepoint: Glyph})` returns the font bytes. A `Glyph` is an advance width plus quadratic contours of `GlyphPoint`s, in font units (1000 per em, 850 ascent, 150 descent). No `dart:io`, so it also runs on the web.
+- `package:darttf/svg.dart`: `glyphFromSvg(svg)` converts an SVG document to a `Glyph`.
+
+```dart
+final ttf = buildTtf('MyIcons', {0xe800: glyphFromSvg(svgSource)});
+```
+
+## Check
+
+```sh
+dart run test/check.dart
+```
 
 ## SVG requirements
 

@@ -1,4 +1,4 @@
-name: svg_icon_font
+name: darttf
 description: Builds an icon font (TTF) and a Flutter IconData class from SVGs. No dependencies.
 version: 1.0.0
 publish_to: none
@@ -7,4 +7,4 @@ environment:
   sdk: ">=3.8.0 <5.0.0"
 
 executables:
-  svg_icon_font:
+  darttf:
